@@ -1,0 +1,248 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+<title>UNDERGROUND MEDIA | Visual Stories</title>
+<meta name="description" content="Underground Media — Independent visual production, filmmaking, videography and creative editing.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#080808;
+  --white:#f4f3ef;
+  --muted:#999995;
+  --accent:#c6ff00;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);color:var(--white);
+  font-family:'DM Sans',sans-serif;
+  overflow-x:hidden;
+}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+header{
+  position:fixed;top:0;left:0;width:100%;z-index:20;
+  padding:22px 6%;display:flex;align-items:center;
+  justify-content:space-between;
+  background:linear-gradient(#080808e8,transparent);
+}
+.logo{font-size:17px;font-weight:700;letter-spacing:2px}
+.logo span{color:var(--accent)}
+nav{display:flex;gap:30px;align-items:center}
+nav a{font-size:11px;letter-spacing:1.5px;color:#ddd}
+nav a:hover{color:var(--accent)}
+.menu-btn{display:none;background:none;border:0;color:white;font-size:25px}
+.hero{
+  min-height:100svh;position:relative;display:flex;
+  align-items:flex-end;padding:150px 8% 90px;
+  background:
+  linear-gradient(90deg,#050505d9 0%,#05050570 55%,#05050525),
+  linear-gradient(0deg,#080808 0%,transparent 55%),
+  url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=2200&q=90') center/cover;
+}
+.hero-content{position:relative;z-index:1;max-width:1000px}
+.eyebrow{font-size:11px;letter-spacing:4px;color:var(--accent);margin-bottom:24px}
+.hero h1{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:clamp(65px,12vw,155px);
+  line-height:.79;font-weight:900;letter-spacing:-3px;
+}
+.hero h1 span{color:var(--accent)}
+.hero-bottom{
+  display:flex;justify-content:space-between;align-items:end;
+  gap:30px;margin-top:45px;flex-wrap:wrap;
+}
+.hero-bottom p{max-width:360px;color:#c2c2bd;font-size:14px;line-height:1.8}
+.outline-link{
+  display:inline-block;border:1px solid #ffffff70;
+  padding:15px 23px;font-size:10px;letter-spacing:2px;
+  transition:.3s;
+}
+.outline-link:hover{background:var(--accent);color:#080808;border-color:var(--accent)}
+.section{padding:110px 8%}
+.section-label{font-size:10px;letter-spacing:4px;color:var(--accent);margin-bottom:18px}
+.section-title{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:clamp(45px,7vw,90px);line-height:.95;
+  text-transform:uppercase;font-weight:800;
+}
+.intro{display:grid;grid-template-columns:1.1fr .9fr;gap:70px;align-items:end}
+.intro p{font-size:15px;color:var(--muted);line-height:1.9;max-width:440px}
+.work{background:#101010}
+.work-heading{display:flex;justify-content:space-between;align-items:end;margin-bottom:45px;gap:20px}
+.project-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.project{position:relative;overflow:hidden;background:#171717}
+.project img{width:100%;height:360px;object-fit:cover;display:block;transition:transform .7s}
+.project:hover img{transform:scale(1.05)}
+.project-info{padding:20px 2px 25px;display:flex;justify-content:space-between;gap:15px}
+.project-info h3{font-size:15px;font-weight:600}
+.project-info p{font-size:10px;color:var(--muted);letter-spacing:1px;margin-top:7px}
+.project-info span{color:var(--accent);font-size:12px}
+.services{display:grid;grid-template-columns:repeat(3,1fr);margin-top:55px;border-top:1px solid #333}
+.service{padding:30px 20px 30px 0;border-bottom:1px solid #333}
+.service small{color:var(--accent);font-size:11px}
+.service h3{font-family:'Barlow Condensed',sans-serif;font-size:27px;margin:15px 0 8px}
+.service p{color:var(--muted);font-size:12px;line-height:1.7}
+.statement{
+  padding:130px 8%;text-align:center;
+  background:linear-gradient(0deg,#080808dd,#080808aa),
+  url('https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=1800&q=85') center/cover;
+}
+.statement h2{font-family:'Barlow Condensed',sans-serif;font-size:clamp(50px,9vw,110px);line-height:.95}
+.statement h2 span{color:var(--accent)}
+.statement p{color:#bbb;margin-top:25px;font-size:13px;letter-spacing:2px}
+.contact{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap}
+.contact h2{font-family:'Barlow Condensed',sans-serif;font-size:clamp(55px,9vw,110px);line-height:.9}
+.contact h2 span{color:var(--accent)}
+.contact p{color:var(--muted);font-size:13px;line-height:1.8;margin-top:20px}
+footer{
+  padding:25px 8%;border-top:1px solid #292929;
+  display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
+  color:#888;font-size:10px;letter-spacing:1px;
+}
+footer strong{color:white}
+.reveal{opacity:0;transform:translateY(25px);transition:opacity .8s,transform .8s}
+.reveal.visible{opacity:1;transform:translateY(0)}
+@media(max-width:700px){
+  header{padding:18px 6%}
+  nav{display:none;position:absolute;top:65px;left:0;width:100%;padding:25px 6%;background:#101010;flex-direction:column;align-items:flex-start}
+  nav.open{display:flex}
+  .menu-btn{display:block}
+  .hero{padding:140px 6% 65px;background-position:58% center}
+  .hero h1{font-size:clamp(62px,16vw,105px)}
+  .section{padding:80px 6%}
+  .intro{grid-template-columns:1fr;gap:25px}
+  .work-heading{align-items:start;flex-direction:column}
+  .project-grid{grid-template-columns:1fr}
+  .project img{height:260px}
+  .services{grid-template-columns:1fr}
+  .statement{padding:100px 6%}
+  footer{padding:25px 6%}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <a class="logo" href="#home">UNDERGROUND<span>.</span>MEDIA</a>
+  <nav id="nav">
+    <a href="#home">HOME</a>
+    <a href="#about">ABOUT</a>
+    <a href="#work">WORK</a>
+    <a href="#services">SERVICES</a>
+    <a href="#contact">CONTACT</a>
+  </nav>
+  <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="hero-content">
+    <div class="eyebrow">INDEPENDENT CREATIVE PRODUCTION</div>
+    <h1>BEYOND<br>THE <span>FRAME.</span></h1>
+    <div class="hero-bottom">
+      <p>We create visuals that move people. Cinematic storytelling, creative filmmaking and powerful visual experiences.</p>
+      <a class="outline-link" href="#work">EXPLORE OUR WORK ↗</a>
+    </div>
+  </div>
+</section>
+
+<section class="section intro reveal" id="about">
+  <div>
+    <div class="section-label">01 / WHO WE ARE</div>
+    <h2 class="section-title">NOT JUST<br>VIDEOS.<br>VISUAL STORIES.</h2>
+  </div>
+  <p>UNDERGROUND MEDIA is an independent creative visual brand focused on videography, video editing, automotive visuals and digital storytelling. We turn ideas into experiences through the lens.</p>
+</section>
+
+<section class="section work" id="work">
+  <div class="work-heading reveal">
+    <div>
+      <div class="section-label">02 / SELECTED WORK</div>
+      <h2 class="section-title">THE VISUAL<br>PLAYGROUND.</h2>
+    </div>
+    <a class="outline-link" href="#contact">START A PROJECT ↗</a>
+  </div>
+
+  <div class="project-grid">
+    <article class="project reveal">
+      <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1100&q=85" alt="Automotive photography">
+      <div class="project-info"><div><h3>Automotive Films</h3><p>CINEMATIC / COMMERCIAL</p></div><span>01 ↗</span></div>
+    </article>
+    <article class="project reveal">
+      <img src="https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=1100&q=85" alt="Film production camera">
+      <div class="project-info"><div><h3>Visual Production</h3><p>FILMMAKING / CREATIVE</p></div><span>02 ↗</span></div>
+    </article>
+    <article class="project reveal">
+      <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=1100&q=85" alt="Camera equipment">
+      <div class="project-info"><div><h3>Behind The Lens</h3><p>PHOTOGRAPHY / BTS</p></div><span>03 ↗</span></div>
+    </article>
+    <article class="project reveal">
+      <img src="https://images.unsplash.com/photo-1536240478700-b869070f9279?auto=format&fit=crop&w=1100&q=85" alt="Video editing workstation">
+      <div class="project-info"><div><h3>Creative Editing</h3><p>POST PRODUCTION / EDITING</p></div><span>04 ↗</span></div>
+    </article>
+  </div>
+</section>
+
+<section class="section reveal" id="services">
+  <div class="section-label">03 / WHAT WE DO</div>
+  <h2 class="section-title">OUR CRAFT.<br>OUR LANGUAGE.</h2>
+  <div class="services">
+    <article class="service"><small>01</small><h3>VIDEOGRAPHY</h3><p>Creative camera work and cinematic visual storytelling.</p></article>
+    <article class="service"><small>02</small><h3>VIDEO EDITING</h3><p>Editing, pacing, colour and sound for powerful stories.</p></article>
+    <article class="service"><small>03</small><h3>COMMERCIAL FILMS</h3><p>Brand films, automotive visuals and promotional content.</p></article>
+    <article class="service"><small>04</small><h3>PHOTOGRAPHY</h3><p>Creative stills and product-focused visual imagery.</p></article>
+    <article class="service"><small>05</small><h3>SOCIAL CONTENT</h3><p>Short-form videos and digital-first creative content.</p></article>
+    <article class="service"><small>06</small><h3>POST PRODUCTION</h3><p>Finishing, colour grading and final visual polish.</p></article>
+  </div>
+</section>
+
+<section class="statement">
+  <h2>CREATE.<br>CAPTURE.<br><span>INSPIRE.</span></h2>
+  <p>EVERY FRAME HAS A STORY.</p>
+</section>
+
+<section class="section contact reveal" id="contact">
+  <div>
+    <div class="section-label">04 / LET'S CONNECT</div>
+    <h2>HAVE A STORY?<br><span>LET'S CREATE.</span></h2>
+    <p>Have a project, an idea or a collaboration in mind?<br>Let's make something worth remembering.</p>
+  </div>
+  <a class="outline-link" href="mailto:hello@example.com">GET IN TOUCH ↗</a>
+</section>
+</main>
+
+<footer>
+  <strong>UNDERGROUND.MEDIA</strong>
+  <span>INDEPENDENT BY NATURE. CREATIVE BY DESIGN.</span>
+  <span>© <span id="year"></span> UNDERGROUND MEDIA</span>
+</footer>
+
+<script>
+const menuBtn=document.getElementById('menuBtn');
+const nav=document.getElementById('nav');
+menuBtn.addEventListener('click',()=>{
+  nav.classList.toggle('open');
+});
+nav.querySelectorAll('a').forEach(link=>{
+  link.addEventListener('click',()=>nav.classList.remove('open'));
+});
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    }
+  });
+},{threshold:0.12});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+document.getElementById('year').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
