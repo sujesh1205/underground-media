@@ -225,7 +225,7 @@ const SITE = {
 
   // Add your YouTube video IDs here
   projects: [
-    {title:"Project One",category:"VIDEOGRAPHY",video:"",description:"Your cinematic camera work"},
+   {title:"Project One",category:"VIDEOGRAPHY",video:"https://drive.google.com/file/d/1Kt4hgtAmlZC33YLFTPgghoA19Wrw-fL6/preview",description:"Your cinematic camera work"},
     {title:"Project Two",category:"VIDEO EDITING",video:"",description:"Your video editing work"},
     {title:"Project Three",category:"SOCIAL CONTENT",video:"",description:"Your social media content"},
     {title:"Project Four",category:"AI VIDEO",video:"",description:"Your AI filmmaking project"}
@@ -261,7 +261,7 @@ SITE.projects.forEach((p,i)=>{
 
  if(p.video.trim()){
    const iframe=document.createElement("iframe");
-   iframe.src="https://www.youtube-nocookie.com/embed/"+encodeURIComponent(p.video.trim());
+   iframe.src=p.video.trim().includes("drive.google.com")?p.video.trim().replace(/\/view(\?.*)?$/,"/preview"):"https://www.youtube-nocookie.com/embed/"+encodeURIComponent(p.video.trim());
    iframe.title=p.title;
    iframe.allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
    iframe.allowFullscreen=true;
