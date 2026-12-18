@@ -3,340 +3,107 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#080808">
-<title>UNDERGROUND MEDIA — Beyond The Frame</title>
-<meta name="description" content="Underground Media — Videography, Video Editing, Social Content and AI Video.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UNDERGROUND MEDIA</title>
 
 <style>
-:root{
---bg:#080808;--fg:#f4f4ef;--muted:#999;
---lime:#c6ff00;--purple:#a66cff;
---cyan:#51e6ef;--orange:#ff7b43;
---line:#ffffff20;
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--fg);font-family:'DM Sans',sans-serif;overflow-x:hidden}
-a{color:inherit;text-decoration:none}
-button{font:inherit}
-::selection{background:var(--lime);color:#000}
-.cursor-glow{position:fixed;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,#c6ff0014,transparent 70%);pointer-events:none;z-index:0;transform:translate(-50%,-50%)}
-.topbar{position:fixed;top:0;left:0;width:100%;z-index:100;padding:23px 6%;display:flex;align-items:center;justify-content:space-between;background:linear-gradient(#080808ed,transparent);backdrop-filter:blur(10px)}
-.logo{font-size:16px;font-weight:700;letter-spacing:2px}
-.logo span{color:var(--lime)}
-.nav{display:flex;gap:30px}
-.nav a{font-size:10px;letter-spacing:2px;color:#ccc;transition:.3s}
-.nav a:hover{color:var(--lime)}
-.menu{display:none;background:none;color:white;border:0;font-size:26px}
-.hero{height:100svh;min-height:650px;position:relative;display:flex;align-items:center;padding:140px 9% 80px;overflow:hidden;background:#090a08}
-.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.35}
-.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#080808e8,#08080860 65%,#08080890),linear-gradient(0deg,#080808,transparent 45%)}
-.hero-liquid{position:absolute;width:700px;height:700px;right:-200px;top:-150px;background:conic-gradient(from 0deg,var(--lime),var(--cyan),var(--purple),var(--orange),var(--lime));filter:blur(100px);opacity:.19;border-radius:43% 57% 65% 35%;animation:morph 13s ease-in-out infinite alternate}
-@keyframes morph{0%{transform:rotate(0deg) scale(.8);border-radius:43% 57% 65% 35%}100%{transform:rotate(160deg) scale(1.2);border-radius:65% 35% 40% 60%}}
-.hero-content{position:relative;z-index:2;max-width:1000px}
-.kicker{color:var(--lime);font-size:10px;letter-spacing:5px;margin-bottom:30px}
-.hero h1{font-family:'Barlow Condensed',sans-serif;font-size:clamp(80px,14vw,180px);font-weight:900;line-height:.77;letter-spacing:-3px}
-.hero h1 span{background:linear-gradient(90deg,var(--lime),var(--cyan),var(--purple));background-clip:text;color:transparent}
-.hero-bottom{display:flex;align-items:end;justify-content:space-between;gap:30px;margin-top:50px;flex-wrap:wrap}
-.hero-bottom p{max-width:390px;color:#bbb;font-size:14px;line-height:1.9}
-.button{display:inline-flex;padding:16px 24px;border:1px solid #ffffff60;font-size:10px;letter-spacing:2px;transition:.3s}
-.button:hover{background:var(--lime);color:#080808;border-color:var(--lime)}
-.scroll-note{position:absolute;bottom:30px;right:6%;z-index:2;font-size:9px;letter-spacing:3px;color:#888}
-.section{padding:120px 8%;position:relative}
-.label{font-size:10px;letter-spacing:4px;color:var(--lime);margin-bottom:25px}
-.heading{font-family:'Barlow Condensed',sans-serif;font-size:clamp(55px,9vw,110px);font-weight:800;line-height:.88;text-transform:uppercase}
-.gradient-text{background:linear-gradient(90deg,var(--lime),var(--cyan),var(--purple));background-clip:text;color:transparent}
-.intro{display:grid;grid-template-columns:1.1fr .9fr;gap:80px;align-items:end}
-.intro-text{color:#aaa;font-size:15px;line-height:2;max-width:470px}
-.marquee{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:24px 0;background:#0d0d0d}
-.marquee-inner{display:flex;white-space:nowrap;gap:45px;animation:marquee 25s linear infinite;font-family:'Barlow Condensed',sans-serif;font-size:40px;font-weight:800}
-.marquee-inner span:nth-child(even){color:var(--lime)}
-@keyframes marquee{to{transform:translateX(-50%)}}
-.work{background:linear-gradient(180deg,#0b0b0b,#10100f,#090909)}
-.work-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:55px}
-.projects{display:grid;grid-template-columns:1fr 1fr;gap:48px 24px}
-.project{min-width:0}
-.video-box{position:relative;width:100%;aspect-ratio:16/9;background:linear-gradient(130deg,#171717,#090909);overflow:hidden;border:1px solid #ffffff12}
-.video-box iframe{width:100%;height:100%;border:0}
-.video-placeholder{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;background:radial-gradient(circle at 70% 30%,#9f7cff30,transparent 45%),linear-gradient(130deg,#191919,#080808)}
-.play{width:55px;height:55px;border:1px solid #ffffff70;border-radius:50%;display:grid;place-items:center;font-size:20px;color:var(--lime)}
-.video-placeholder small{font-size:9px;letter-spacing:3px;color:#aaa}
-.project-info{display:flex;justify-content:space-between;align-items:start;padding-top:19px;gap:20px}
-.project-info h3{font-size:17px}
-.project-info p{color:#888;font-size:10px;letter-spacing:2px;margin-top:8px}
-.project-info span{color:var(--lime);font-size:12px}
-.services-grid{display:grid;grid-template-columns:1fr 1fr;margin-top:55px;border-top:1px solid var(--line)}
-.service{padding:40px 30px 40px 0;border-bottom:1px solid var(--line);position:relative}
-.service small{color:var(--lime);letter-spacing:3px}
-.service h3{font-family:'Barlow Condensed',sans-serif;font-size:40px;margin:18px 0 12px}
-.service p{font-size:13px;color:#999;line-height:1.9;max-width:400px}
-.service:after{content:"↗";position:absolute;right:20px;top:45px;font-size:23px;color:#555;transition:.3s}
-.service:hover:after{color:var(--lime);transform:translate(5px,-5px)}
-.liquid-section{position:relative;overflow:hidden;padding:145px 8%;text-align:center;background:#0b0b0b}
-.liquid-section:before{content:"";position:absolute;inset:-50%;background:conic-gradient(from 90deg,transparent,#b4ff0020,#49d8ee25,#a66cff28,transparent);filter:blur(90px);animation:rotate 18s linear infinite}
-@keyframes rotate{to{transform:rotate(360deg)}}
-.liquid-content{position:relative;z-index:1}
-.liquid-section h2{font-family:'Barlow Condensed',sans-serif;font-size:clamp(70px,13vw,150px);line-height:.82}
-.liquid-section p{font-size:11px;letter-spacing:4px;color:#aaa;margin-top:35px}
-.contact{display:flex;justify-content:space-between;align-items:end;gap:35px;flex-wrap:wrap}
-.contact h2{font-family:'Barlow Condensed',sans-serif;font-size:clamp(65px,10vw,125px);line-height:.85}
-.contact-text{color:#999;font-size:13px;line-height:1.9;margin-top:25px}
-.contact-links{display:flex;flex-direction:column;gap:15px;min-width:220px}
-.contact-links a{border-bottom:1px solid var(--line);padding:13px 0;font-size:13px;transition:.3s}
-.contact-links a:hover{color:var(--lime);padding-left:8px}
-footer{padding:30px 8%;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:#777;font-size:10px;letter-spacing:2px}
-footer strong{color:white}
-.reveal{opacity:0;transform:translateY(35px);transition:opacity .9s,transform .9s}
-.reveal.show{opacity:1;transform:none}
-@media(max-width:700px){
-.topbar{padding:20px 6%}.menu{display:block}
-.nav{display:none;position:absolute;top:65px;left:0;width:100%;background:#101010;padding:25px 7%;flex-direction:column}
-.nav.open{display:flex}
-.hero{padding:140px 6% 80px;min-height:750px}
-.hero h1{font-size:clamp(75px,17vw,115px)}
-.section{padding:85px 6%}
-.intro{grid-template-columns:1fr;gap:30px}
-.work-head{align-items:start;flex-direction:column}
-.projects{grid-template-columns:1fr;gap:35px}
-.services-grid{grid-template-columns:1fr}
-.service h3{font-size:34px}
-.liquid-section{padding:100px 6%}
-.contact{align-items:start;flex-direction:column}
-.contact-links{width:100%}
-footer{padding:25px 6%;flex-direction:column}
-.scroll-note{display:none}
+
+body {
+  background: #000;
+  color: white;
+  font-family: Arial, sans-serif;
+  overflow: hidden;
 }
-@media(prefers-reduced-motion:reduce){
-*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}
+
+/* BACKGROUND VIDEO */
+.background-video {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
 }
+
+/* DARK OVERLAY */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.55);
+  z-index: -1;
+}
+
+/* MOUSE WHITE GLOW */
+#glow {
+  position: fixed;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(
+    circle,
+    rgba(255,255,255,0.16),
+    transparent 70%
+  );
+  transform: translate(-50%,-50%);
+}
+
+.content {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+h1 {
+  font-size: clamp(40px, 9vw, 110px);
+  letter-spacing: 8px;
+  font-weight: 900;
+}
+
+p {
+  margin-top: 20px;
+  letter-spacing: 5px;
+  color: #ccc;
+  font-size: 13px;
+}
+
 </style>
 </head>
 
 <body>
-<div class="cursor-glow" id="glow"></div>
 
-<header class="topbar">
-<a class="logo" href="#home">UNDERGROUND<span>.</span>MEDIA</a>
-<button class="menu" id="menu" aria-label="Open menu">☰</button>
-<nav class="nav" id="nav">
-<a href="#home">HOME</a>
-<a href="#about">ABOUT</a>
-<a href="#work">WORKS</a>
-<a href="#services">SERVICES</a>
-<a href="#contact">CONTACT</a>
-</nav>
-</header>
+<video class="background-video"
+       autoplay
+       muted
+       loop
+       playsinline>
+  <source src="https://drive.google.com/file/d/15txee4SB4iOcMYHLRq95uaKd8MPk4jv7/view?usp=drive_link" type="video/mp4">
+</video>
 
-<main>
-<section class="hero" id="home">
-<video class="hero-video" id="heroVideo" autoplay muted loop playsinline></video>
-<div class="hero-liquid"></div>
-<div class="hero-content">
-<div class="kicker" id="tagline"></div>
-<h1>BEYOND<br>THE <span>FRAME.</span></h1>
-<div class="hero-bottom">
-<p id="heroDescription"></p>
-<a class="button" href="#work">EXPLORE MY VISUALS ↗</a>
-</div>
-</div>
-<div class="scroll-note">SCROLL TO EXPLORE ↓</div>
-</section>
+<div class="overlay"></div>
+<div id="glow"></div>
 
-<section class="section intro reveal" id="about">
-<div>
-<div class="label">01 / THE CREATIVE IDENTITY</div>
-<h2 class="heading">NOT JUST<br>CONTENT.<br><span class="gradient-text">EXPERIENCE.</span></h2>
+<div class="content">
+  <h1>UNDERGROUND<br>MEDIA</h1>
+  <p>WE CREATE. WE SHOOT. WE EDIT.</p>
 </div>
-<p class="intro-text" id="aboutText"></p>
-</section>
-
-<div class="marquee">
-<div class="marquee-inner">
-<span>VIDEOGRAPHY</span><span>✳</span>
-<span>VIDEO EDITING</span><span>✳</span>
-<span>SOCIAL CONTENT</span><span>✳</span>
-<span>AI VIDEO</span><span>✳</span>
-<span>VIDEOGRAPHY</span><span>✳</span>
-<span>VIDEO EDITING</span><span>✳</span>
-</div>
-</div>
-
-<section class="section work" id="work">
-<div class="work-head reveal">
-<div>
-<div class="label">02 / SELECTED VISUALS</div>
-<h2 class="heading">THE VISUAL<br><span class="gradient-text">PLAYGROUND.</span></h2>
-</div>
-<a href="#contact" class="button">START A PROJECT ↗</a>
-</div>
-<div class="projects" id="projects"></div>
-</section>
-
-<section class="section reveal" id="services">
-<div class="label">03 / CREATIVE SERVICES</div>
-<h2 class="heading">WHAT I<br><span class="gradient-text">CREATE.</span></h2>
-<div class="services-grid" id="servicesGrid"></div>
-</section>
-
-<section class="liquid-section">
-<div class="liquid-content">
-<h2>CREATE.<br>CAPTURE.<br><span class="gradient-text">INSPIRE.</span></h2>
-<p>EVERY FRAME HAS A STORY.</p>
-</div>
-</section>
-
-<section class="section contact reveal" id="contact">
-<div>
-<div class="label">04 / LET'S CONNECT</div>
-<h2>HAVE A<br><span class="gradient-text">VISION?</span></h2>
-<p class="contact-text">Have a project, an idea or a collaboration in mind?<br>Let's create something unforgettable.</p>
-</div>
-<div class="contact-links" id="contactLinks"></div>
-</section>
-</main>
-
-<footer>
-<strong>UNDERGROUND.MEDIA</strong>
-<span>INDEPENDENT BY NATURE. CREATIVE BY DESIGN.</span>
-<span>© <span id="year"></span> UNDERGROUND MEDIA</span>
-</footer>
 
 <script>
-/* ==========================================
-   UNDERGROUND MEDIA — EDIT HERE
-========================================== */
+const glow = document.getElementById("glow");
 
-const SITE = {
-  tagline: "INDEPENDENT CREATIVE VISUAL STUDIO",
-  heroDescription: "We create visuals that move people. Cinematic videography, powerful edits, social content and next-generation AI films.",
-  about: "UNDERGROUND MEDIA is an independent creative visual studio focused on videography, video editing, social content and AI filmmaking. We believe every frame has a purpose and every story deserves a distinct visual identity.",
-
-  // Main background MP4 video URL
-  heroVideo: "",
-
-  // CONTACT DETAILS — UPDATED
-  whatsapp: "919514824664",
-  email: "sujeshs222@gmail.com",
-  instagram: "https://www.instagram.com/underground_media_cbe?jplx=aG05bWoxZ2kyY2l2&utm_source=qr",
-
-  // Add your YouTube video IDs here
-  projects: [
-   {title:"Project One",category:"VIDEOGRAPHY",video:"https://drive.google.com/file/d/1Kt4hgtAmlZC33YLFTPgghoA19Wrw-fL6/preview",description:"Your cinematic camera work"},
-    {title:"Project Two",category:"VIDEO EDITING",video:"",description:"Your video editing work"},
-    {title:"Project Three",category:"SOCIAL CONTENT",video:"",description:"Your social media content"},
-    {title:"Project Four",category:"AI VIDEO",video:"",description:"Your AI filmmaking project"}
-  ],
-
-  services: [
-    {number:"01",title:"VIDEOGRAPHY",description:"Cinematic camera work, automotive shoots, commercial films and visual storytelling."},
-    {number:"02",title:"VIDEO EDITING",description:"Creative editing, colour grading, sound design, pacing and final finishing."},
-    {number:"03",title:"SOCIAL CONTENT",description:"Instagram Reels, short-form films and creative social media content."},
-    {number:"04",title:"AI VIDEO",description:"AI-generated films, creative concepts and next-generation cinematic visuals."}
-  ]
-};
-
-/* WEBSITE RENDERING */
-
-document.getElementById("tagline").textContent=SITE.tagline;
-document.getElementById("heroDescription").textContent=SITE.heroDescription;
-document.getElementById("aboutText").textContent=SITE.about;
-document.getElementById("year").textContent=new Date().getFullYear();
-
-if(SITE.heroVideo){
- const v=document.getElementById("heroVideo");
- v.src=SITE.heroVideo;
-}
-
-const projectContainer=document.getElementById("projects");
-
-SITE.projects.forEach((p,i)=>{
- const card=document.createElement("article");
- card.className="project reveal";
- const frame=document.createElement("div");
- frame.className="video-box";
-
- if(p.video.trim()){
-   const iframe=document.createElement("iframe");
-   iframe.src=p.video.trim().includes("drive.google.com")?p.video.trim().replace(/\/view(\?.*)?$/,"/preview"):"https://www.youtube-nocookie.com/embed/"+encodeURIComponent(p.video.trim());
-   iframe.title=p.title;
-   iframe.allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
-   iframe.allowFullscreen=true;
-   iframe.loading="lazy";
-   frame.appendChild(iframe);
- }else{
-   const placeholder=document.createElement("div");
-   placeholder.className="video-placeholder";
-   placeholder.innerHTML='<div class="play">▶</div><small>YOUR VIDEO WILL APPEAR HERE</small>';
-   frame.appendChild(placeholder);
- }
-
- const info=document.createElement("div");
- info.className="project-info";
- info.innerHTML='<div><h3></h3><p></p></div><span></span>';
- info.querySelector("h3").textContent=p.title;
- info.querySelector("p").textContent=p.category;
- info.querySelector("span").textContent=String(i+1).padStart(2,"0")+" ↗";
- card.append(frame,info);
- projectContainer.appendChild(card);
+document.addEventListener("mousemove", (e) => {
+  glow.style.left = e.clientX + "px";
+  glow.style.top = e.clientY + "px";
 });
-
-const serviceContainer=document.getElementById("servicesGrid");
-SITE.services.forEach(s=>{
- const item=document.createElement("article");
- item.className="service";
- item.innerHTML="<small></small><h3></h3><p></p>";
- item.querySelector("small").textContent=s.number+" / CREATIVE";
- item.querySelector("h3").textContent=s.title;
- item.querySelector("p").textContent=s.description;
- serviceContainer.appendChild(item);
-});
-
-const contacts=document.getElementById("contactLinks");
-
-const links=[
- {name:"WHATSAPP ↗",url:"https://wa.me/"+SITE.whatsapp},
- {name:"EMAIL ↗",url:"mailto:"+SITE.email},
- {name:"INSTAGRAM ↗",url:SITE.instagram}
-];
-
-links.forEach(item=>{
- const a=document.createElement("a");
- a.textContent=item.name;
- a.href=item.url;
- a.target="_blank";
- a.rel="noopener noreferrer";
- contacts.appendChild(a);
-});
-
-const menu=document.getElementById("menu");
-const nav=document.getElementById("nav");
-menu.addEventListener("click",()=>nav.classList.toggle("open"));
-nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>nav.classList.remove("open")));
-
-const observer=new IntersectionObserver(entries=>{
- entries.forEach(e=>{
-  if(e.isIntersecting){
-   e.target.classList.add("show");
-   observer.unobserve(e.target);
-  }
- });
-},{threshold:.1});
-
-document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
-
-const glow=document.getElementById("glow");
-if(window.matchMedia("(pointer:fine)").matches){
- document.addEventListener("pointermove",e=>{
-  glow.style.left=e.clientX+"px";
-  glow.style.top=e.clientY+"px";
- });
-}else{
- glow.style.display="none";
-}
 </script>
+
 </body>
 </html>
