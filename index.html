@@ -4,106 +4,423 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>UNDERGROUND MEDIA</title>
+<title>UNDERGROUND MEDIA | Creative Studio</title>
+<meta name="description" content="Underground Media - Videography, video editing, script writing and AI video creation in Coimbatore.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Italiana&display=swap" rel="stylesheet">
 
 <style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+:root {
+  --bg:#090909;
+  --white:#f5f3ef;
+  --red:#bd2525;
+  --muted:#99938e;
+  --line:rgba(255,255,255,.12);
 }
-
+* {margin:0;padding:0;box-sizing:border-box}
+html {scroll-behavior:smooth}
 body {
-  background: #000;
-  color: white;
-  font-family: Arial, sans-serif;
-  overflow: hidden;
+  background:var(--bg);
+  color:var(--white);
+  font-family:'DM Sans',sans-serif;
+  overflow-x:hidden;
 }
-
-/* BACKGROUND VIDEO */
-.background-video {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  z-index: -2;
-}
-
-/* DARK OVERLAY */
-.overlay {
-  position: fixed;
-  inset: 0;
-  background: rgba(0,0,0,0.55);
-  z-index: -1;
-}
-
-/* MOUSE WHITE GLOW */
-#glow {
-  position: fixed;
-  width: 300px;
-  height: 300px;
-  border-radius: 50%;
-  pointer-events: none;
-  background: radial-gradient(
-    circle,
-    rgba(255,255,255,0.16),
-    transparent 70%
+body:before {
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:0;
+  opacity:.10;
+  background-image:repeating-linear-gradient(
+    90deg,transparent 0,transparent 90px,
+    rgba(255,255,255,.12) 91px,
+    transparent 93px
   );
-  transform: translate(-50%,-50%);
 }
-
-.content {
-  height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
+body:after {
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:0;
+  background:radial-gradient(ellipse at center,transparent 30%,#000 120%);
 }
-
+#glow {
+  position:fixed;
+  width:450px;height:450px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(255,255,255,.10),transparent 68%);
+  pointer-events:none;
+  transform:translate(-50%,-50%);
+  z-index:1;
+}
+header,section,footer {position:relative;z-index:2}
+header {
+  height:85px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 7%;
+  border-bottom:1px solid var(--line);
+}
+.logo img {width:135px;display:block}
+nav {display:flex;gap:32px}
+nav a {
+  color:#bbb;
+  text-decoration:none;
+  font-size:11px;
+  letter-spacing:2px;
+  transition:.3s;
+}
+nav a:hover {color:white}
+.hero {
+  min-height:88vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:70px 20px;
+  overflow:hidden;
+}
+.hero:before {
+  content:"";
+  position:absolute;
+  width:650px;height:650px;
+  border:1px solid rgba(255,255,255,.045);
+  border-radius:50%;
+  box-shadow:0 0 0 55px rgba(255,255,255,.015),
+             0 0 0 110px rgba(255,255,255,.012);
+}
+.hero-logo {
+  width:145px;
+  height:145px;
+  object-fit:cover;
+  border-radius:50%;
+  margin-bottom:32px;
+  box-shadow:0 0 55px rgba(180,30,30,.20);
+}
+.eyebrow {
+  color:#c4a4a0;
+  font-size:10px;
+  letter-spacing:6px;
+  margin-bottom:24px;
+}
 h1 {
-  font-size: clamp(40px, 9vw, 110px);
-  letter-spacing: 8px;
-  font-weight: 900;
+  font-family:'Italiana',serif;
+  font-size:clamp(48px,9vw,116px);
+  line-height:1;
+  font-weight:400;
+  letter-spacing:-3px;
 }
-
-p {
-  margin-top: 20px;
-  letter-spacing: 5px;
-  color: #ccc;
-  font-size: 13px;
+h1 span {color:#a72a2a}
+.hero-sub {
+  margin-top:27px;
+  color:#aaa;
+  font-size:12px;
+  letter-spacing:4px;
 }
-
+.hero-bottom {
+  position:absolute;
+  bottom:35px;
+  color:#777;
+  font-size:9px;
+  letter-spacing:3px;
+}
+section {padding:110px 9%}
+.section-top {
+  display:flex;
+  align-items:center;
+  gap:20px;
+  margin-bottom:50px;
+}
+.number {color:#a62c2c;font-size:12px;letter-spacing:2px}
+.section-title {
+  font-family:'Italiana',serif;
+  font-size:clamp(36px,5vw,65px);
+  font-weight:400;
+}
+.line {height:1px;background:var(--line);flex:1}
+.about {
+  display:grid;
+  grid-template-columns: .85fr 1.15fr;
+  gap:80px;
+  align-items:center;
+}
+.profile {
+  width:100%;
+  max-height:570px;
+  object-fit:cover;
+  filter:grayscale(20%);
+}
+.about h3 {
+  font-family:'Italiana',serif;
+  font-size:48px;
+  font-weight:400;
+  margin-bottom:20px;
+}
+.about p {
+  color:#aaa;
+  font-size:14px;
+  line-height:2;
+  max-width:540px;
+}
+.about-tag {
+  color:#b94b4b;
+  letter-spacing:3px;
+  font-size:10px;
+  margin-bottom:18px;
+}
+.services {
+  background:#0e0e0e;
+}
+.service-grid {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  border-top:1px solid var(--line);
+  border-left:1px solid var(--line);
+}
+.service {
+  padding:45px 35px;
+  border-right:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+  min-height:190px;
+  transition:.4s;
+}
+.service:hover {background:#171111}
+.service small {color:#a83a3a;letter-spacing:2px}
+.service h3 {
+  font-family:'Italiana',serif;
+  font-size:32px;
+  font-weight:400;
+  margin:25px 0 12px;
+}
+.service p {font-size:12px;color:#888;line-height:1.8}
+.brands {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  border-top:1px solid var(--line);
+  border-left:1px solid var(--line);
+}
+.brand {
+  min-height:120px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:20px;
+  border-right:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+  font-family:'Italiana',serif;
+  font-size:23px;
+  transition:.3s;
+}
+.brand:hover {background:#171111;color:#d36b6b}
+.work-note {
+  margin-top:35px;
+  color:#999;
+  font-size:13px;
+  line-height:2;
+}
+.contact {
+  text-align:center;
+  background:#0e0e0e;
+}
+.contact h2 {
+  font-family:'Italiana',serif;
+  font-size:clamp(45px,8vw,90px);
+  font-weight:400;
+  margin-bottom:20px;
+}
+.contact p {color:#999;font-size:13px}
+.contact-links {
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:15px;
+  margin-top:45px;
+}
+.contact-links a {
+  text-decoration:none;
+  color:white;
+  border:1px solid #555;
+  padding:15px 23px;
+  font-size:11px;
+  letter-spacing:1px;
+  transition:.3s;
+}
+.contact-links a:hover {
+  background:#a52b2b;
+  border-color:#a52b2b;
+}
+footer {
+  padding:35px 7%;
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+  color:#777;
+  font-size:10px;
+  letter-spacing:2px;
+  border-top:1px solid var(--line);
+}
+.reveal {
+  opacity:0;
+  transform:translateY(35px);
+  transition:opacity .9s ease,transform .9s ease;
+}
+.reveal.show {opacity:1;transform:translateY(0)}
+@media(max-width:700px) {
+  header {height:70px;padding:0 5%}
+  .logo img {width:100px}
+  nav {gap:12px}
+  nav a {font-size:8px;letter-spacing:1px}
+  .hero {min-height:82vh}
+  .hero-logo {width:110px;height:110px}
+  section {padding:80px 7%}
+  .about {grid-template-columns:1fr;gap:35px}
+  .profile {max-height:430px}
+  .service-grid {grid-template-columns:1fr}
+  .brands {grid-template-columns:repeat(2,1fr)}
+  .brand {font-size:19px}
+  footer {flex-direction:column;text-align:center}
+  #glow {display:none}
+}
 </style>
 </head>
 
 <body>
-
-<video class="background-video"
-       autoplay
-       muted
-       loop
-       playsinline>
-  <source src="https://drive.google.com/file/d/15txee4SB4iOcMYHLRq95uaKd8MPk4jv7/view?usp=drive_link" type="video/mp4">
-</video>
-
-<div class="overlay"></div>
 <div id="glow"></div>
 
-<div class="content">
-  <h1>UNDERGROUND<br>MEDIA</h1>
-  <p>WE CREATE. WE SHOOT. WE EDIT.</p>
-</div>
+<header>
+  <a class="logo" href="#home">
+    <img src="logo.webp" alt="Underground Media Logo">
+  </a>
+  <nav>
+    <a href="#about">ABOUT</a>
+    <a href="#services">SERVICES</a>
+    <a href="#brands">WORK</a>
+    <a href="#contact">CONTACT</a>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <img class="hero-logo" src="logo.webp" alt="Underground Media">
+  <div class="eyebrow">INDEPENDENT CREATIVE STUDIO</div>
+  <h1>UNDERGROUND<br><span>MEDIA.</span></h1>
+  <p class="hero-sub">WE CREATE WHAT YOU IMAGINE.</p>
+  <div class="hero-bottom">SCROLL TO EXPLORE &nbsp; ↓</div>
+</section>
+
+<section id="about">
+  <div class="section-top reveal">
+    <span class="number">01 /</span>
+    <h2 class="section-title">The Creator</h2>
+    <div class="line"></div>
+  </div>
+  <div class="about reveal">
+    <img class="profile" src="sujesh.webp" alt="Sujesh - Videographer and Editor">
+    <div>
+      <div class="about-tag">BEHIND THE CAMERA</div>
+      <h3>Hi, I'm Sujesh.</h3>
+      <p>
+        I'm a videographer, video editor and creative storyteller
+        passionate about bringing ideas to life through visuals.
+        From capturing moments to crafting cinematic stories,
+        I work across video production, editing, script writing
+        and AI-powered video creation.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="section-top reveal">
+    <span class="number">02 /</span>
+    <h2 class="section-title">What We Do</h2>
+    <div class="line"></div>
+  </div>
+  <div class="service-grid reveal">
+    <div class="service">
+      <small>01 — PRODUCTION</small>
+      <h3>Video Shoot</h3>
+      <p>Creative videography and cinematic visual production.</p>
+    </div>
+    <div class="service">
+      <small>02 — POST PRODUCTION</small>
+      <h3>Video Editing</h3>
+      <p>Professional editing and visual storytelling for brands.</p>
+    </div>
+    <div class="service">
+      <small>03 — CREATIVE</small>
+      <h3>Script Writing</h3>
+      <p>Creative concepts, scripts and storytelling for content.</p>
+    </div>
+    <div class="service">
+      <small>04 — INNOVATION</small>
+      <h3>AI Video Creation</h3>
+      <p>AI-powered creative videos and visual experiences.</p>
+    </div>
+  </div>
+</section>
+
+<section id="brands">
+  <div class="section-top reveal">
+    <span class="number">03 /</span>
+    <h2 class="section-title">Collaborations</h2>
+    <div class="line"></div>
+  </div>
+  <div class="brands reveal">
+    <div class="brand">ALPHA GYM</div>
+    <div class="brand">KOVAI MA PLY</div>
+    <div class="brand">GUNDAI CHANDRA</div>
+    <div class="brand">CHANDRA HYUNDAI</div>
+    <div class="brand">PENQ</div>
+    <div class="brand">EDVIEW</div>
+  </div>
+  <p class="work-note reveal">
+    From brand collaborations and promotional videos to cinematic
+    car delivery visuals, we create visual stories that make
+    every moment memorable.
+  </p>
+</section>
+
+<section class="contact" id="contact">
+  <div class="number reveal">04 / GET IN TOUCH</div>
+  <h2 class="reveal">Let's Create<br>Something.</h2>
+  <p class="reveal">Have an idea? Let's bring it to life.</p>
+  <div class="contact-links reveal">
+    <a href="https://wa.me/919514826466" target="_blank">WHATSAPP</a>
+    <a href="tel:+919514826466">CALL</a>
+    <a href="mailto:sujeshs222@gmail.com">EMAIL</a>
+    <a href="https://www.instagram.com/underground_media_cbe/" target="_blank">INSTAGRAM</a>
+  </div>
+</section>
+
+<footer>
+  <span>UNDERGROUND MEDIA © 2026</span>
+  <span>INDEPENDENT CREATIVE STUDIO</span>
+  <span>COIMBATORE, INDIA</span>
+</footer>
 
 <script>
-const glow = document.getElementById("glow");
+const glow = document.getElementById('glow');
 
-document.addEventListener("mousemove", (e) => {
-  glow.style.left = e.clientX + "px";
-  glow.style.top = e.clientY + "px";
+document.addEventListener('mousemove', e => {
+  glow.style.left = e.clientX + 'px';
+  glow.style.top = e.clientY + 'px';
 });
-</script>
 
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting) {
+      entry.target.classList.add('show');
+    }
+  });
+},{threshold:0.12});
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
 </body>
 </html>
